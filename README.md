@@ -29,7 +29,7 @@ maintains itself. tern-dwm brings that model to Tern blocks.
 ## Features
 
 - 🧱 **Automatic tiling.** Every new block becomes master; the rest stack on the right at equal heights.
-- ♻️ **Self-healing.** Close a block and the tab re-tiles. Running programs keep running while blocks move.
+- ♻️ **Self-healing.** Close a block and the tab re-tiles. Focus moves to the next lower-ranked block, or to the preceding block at the end of the stack. Running programs keep running while blocks move.
 - 🔁 **Swap with master.** Promote the focused block to master, or swap master with the top of the stack.
 - 🎯 **Keyboard focus cycling.** Walk blocks in master → stack order, wrapping around.
 - ↔️ **Resizable master.** Grow or shrink the master column in fixed steps.

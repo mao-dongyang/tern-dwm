@@ -7,6 +7,7 @@ local MFACT_STEP = 8 -- cells per Alt+H / Alt+L; calibrate to taste
 
 local cache = {}  -- tab -> pane order (master first), to find a closed pane's tab
 local manual = {} -- tabs opted out of automatic tiling (dwm "floating" layout)
+local closing -- focused pane passed to Tern's native close command
 
 local function leaves(node, result)
     if node.pane then
@@ -128,16 +129,35 @@ tern.on("pane_created", function(ev, cx)
     if order and table.find(order, ev.pane) then tile(cx, tab, promote(order, ev.pane)) end
 end)
 
+-- Snapshot the order before the built-in closes the focused pane, including
+-- tabs that already existed when the plugin was loaded. Keep native confirmation.
+tern.override("close_pane", function(cx)
+    local tab, order, pane = active(cx)
+    closing = nil
+    if tab and not manual[tab] and table.find(order, pane) then
+        cache[tab] = order
+        closing = pane
+    end
+end)
+
 tern.on("pane_closed", function(ev, cx)
+    local was_closing = closing == ev.pane
+    if was_closing then closing = nil end
     for tab, previous in cache do
-        if table.find(previous, ev.pane) then
+        local index = table.find(previous, ev.pane)
+        if index then
             local order = order_of(cx, tab)
             if not order then
                 cache[tab], manual[tab] = nil, nil
             elseif manual[tab] then
                 cache[tab] = order
             else
-                tile(cx, tab, order)
+                local focused = cx.session:focused()
+                if tile(cx, tab, order) and was_closing and focused and cx.session:tab_of(focused) == tab then
+                    -- The next lower-ranked pane takes the closed pane's index.
+                    -- At the end of the stack, fall back to its predecessor.
+                    cx.layout:focus(order[math.min(index, #order)])
+                end
             end
         end
     end

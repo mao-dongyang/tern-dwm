@@ -1,6 +1,6 @@
 schema = 1
 id = "dwm-layout"
 name = "DWM Master Stack"
-version = "1.0.0"
+version = "1.0.1"
 description = "Keyboard-driven master and stack pane layout."
 window = "window.luau"
