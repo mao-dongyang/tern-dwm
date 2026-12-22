@@ -79,6 +79,8 @@ tern plugin link ./tern-dwm
 }
 ```
 
+**关闭块的快捷键需要手动配置。** 由于 Tern 的插件快捷键绑定限制，安装插件后必须在 `settings.json` 中按上面的示例将 `alt+shift+c` 绑定到内置的 `close_pane` 命令。DWM 的关闭后焦点切换逻辑会通过该命令生效。
+
 所有命令也都能在命令面板里以 **DWM:** 开头找到。
 
 ## 工作原理

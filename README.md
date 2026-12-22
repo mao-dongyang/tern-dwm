@@ -82,6 +82,8 @@ Add them to your Tern `settings.json`:
 }
 ```
 
+**Closing a block:** You must manually bind `alt+shift+c` to Tern's built-in `close_pane` action in `settings.json` (as shown above). Plugin installation cannot configure this shortcut automatically. DWM's close-focus behavior works with that built-in action.
+
 Every command is also in the command palette under **DWM:**.
 
 ## How it works
