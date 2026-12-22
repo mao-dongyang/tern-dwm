@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
 -- dwm-style master/stack tiling for Tern.
 -- Chords Tern's defaults already own (alt+enter, alt+k, alt+t, alt+m, alt+f,
 -- alt+h) can't be bound by a plugin; they live in settings.json "keybinds".

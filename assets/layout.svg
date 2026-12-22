@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 300" width="910" height="300" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #0d1117; }
+    .win { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+    .dot { fill: #30363d; }
+    .master { fill: #1f6feb; fill-opacity: 0.28; stroke: #58a6ff; stroke-width: 1.5; }
+    .stack { fill: #238636; fill-opacity: 0.18; stroke: #3fb950; stroke-width: 1.2; }
+    .head { fill: #8b949e; font-size: 14px; font-weight: 600; text-anchor: middle; letter-spacing: 1px; }
+    .num { fill: #e6edf3; font-size: 22px; font-weight: 700; text-anchor: middle; }
+    .snum { fill: #e6edf3; font-size: 16px; font-weight: 600; text-anchor: middle; }
+    .tag { fill: #58a6ff; font-size: 10px; font-weight: 700; text-anchor: middle; letter-spacing: 1.5px; }
+    .arrow { stroke: #8b949e; stroke-width: 2; fill: none; }
+    .cap { fill: #8b949e; font-size: 14px; text-anchor: middle; }
+    .key { fill: #e3b341; font-family: Consolas, Menlo, monospace; }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="910" height="300" rx="14"/>
+
+  <!-- 1 block -->
+  <text class="head" x="117.5" y="38">1 BLOCK</text>
+  <rect class="win" x="20" y="50" width="195" height="180" rx="8"/>
+  <circle class="dot" cx="32" cy="61" r="3.5"/><circle class="dot" cx="44" cy="61" r="3.5"/><circle class="dot" cx="56" cy="61" r="3.5"/>
+  <rect class="master" x="26" y="74" width="183" height="148" rx="4"/>
+  <text class="num" x="117.5" y="152">1</text><text class="tag" x="117.5" y="170">MASTER</text>
+
+  <line class="arrow" x1="220" y1="140" x2="240" y2="140" marker-end="url(#tip)"/>
+
+  <!-- 2 blocks -->
+  <text class="head" x="342.5" y="38">2 BLOCKS</text>
+  <rect class="win" x="245" y="50" width="195" height="180" rx="8"/>
+  <circle class="dot" cx="257" cy="61" r="3.5"/><circle class="dot" cx="269" cy="61" r="3.5"/><circle class="dot" cx="281" cy="61" r="3.5"/>
+  <rect class="master" x="251" y="74" width="100" height="148" rx="4"/>
+  <text class="num" x="301" y="152">2</text><text class="tag" x="301" y="170">MASTER</text>
+  <rect class="stack" x="355" y="74" width="79" height="148" rx="4"/>
+  <text class="snum" x="394.5" y="154">1</text>
+
+  <line class="arrow" x1="445" y1="140" x2="465" y2="140" marker-end="url(#tip)"/>
+
+  <!-- 3 blocks -->
+  <text class="head" x="567.5" y="38">3 BLOCKS</text>
+  <rect class="win" x="470" y="50" width="195" height="180" rx="8"/>
+  <circle class="dot" cx="482" cy="61" r="3.5"/><circle class="dot" cx="494" cy="61" r="3.5"/><circle class="dot" cx="506" cy="61" r="3.5"/>
+  <rect class="master" x="476" y="74" width="100" height="148" rx="4"/>
+  <text class="num" x="526" y="152">3</text><text class="tag" x="526" y="170">MASTER</text>
+  <rect class="stack" x="580" y="74" width="79" height="72" rx="4"/>
+  <text class="snum" x="619.5" y="116">2</text>
+  <rect class="stack" x="580" y="150" width="79" height="72" rx="4"/>
+  <text class="snum" x="619.5" y="192">1</text>
+
+  <line class="arrow" x1="670" y1="140" x2="690" y2="140" marker-end="url(#tip)"/>
+
+  <!-- 4 blocks -->
+  <text class="head" x="792.5" y="38">4 BLOCKS</text>
+  <rect class="win" x="695" y="50" width="195" height="180" rx="8"/>
+  <circle class="dot" cx="707" cy="61" r="3.5"/><circle class="dot" cx="719" cy="61" r="3.5"/><circle class="dot" cx="731" cy="61" r="3.5"/>
+  <rect class="master" x="701" y="74" width="100" height="148" rx="4"/>
+  <text class="num" x="751" y="152">4</text><text class="tag" x="751" y="170">MASTER</text>
+  <rect class="stack" x="805" y="74" width="79" height="46" rx="4"/>
+  <text class="snum" x="844.5" y="103">3</text>
+  <rect class="stack" x="805" y="125" width="79" height="46" rx="4"/>
+  <text class="snum" x="844.5" y="154">2</text>
+  <rect class="stack" x="805" y="176" width="79" height="46" rx="4"/>
+  <text class="snum" x="844.5" y="205">1</text>
+
+  <text class="cap" x="455" y="268"><tspan class="key">alt+shift+enter</tspan>  →  the new block takes the master seat, older blocks slide down the stack</text>
+</svg>
